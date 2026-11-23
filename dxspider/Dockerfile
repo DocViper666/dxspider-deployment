@@ -49,6 +49,7 @@ RUN apk update \
     perl-mailtools \
     perl-digest-sha1 \
     perl-libwww \
+    perl-html-parser \
     perl-io-tty \
     perl-authen-sasl \
     perl-net-smtp-ssl \
@@ -76,7 +77,7 @@ RUN apk update \
     mysql-dev \
     gcc \
     ttyd \
-    && cpanm --no-wget Data::Structure::Util HTML::Parser Email::Sender\
+    && cpanm --no-wget Data::Structure::Util \
     && adduser -D -u ${SPIDER_UID} -h ${SPIDER_INSTALL_DIR} ${SPIDER_USERNAME} \
     && git config --global --add safe.directory ${SPIDER_INSTALL_DIR} \
     && git clone -b ${SPIDER_VERSION} ${SPIDER_GIT_REPOSITORY} ${SPIDER_INSTALL_DIR} \
