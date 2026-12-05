@@ -3,14 +3,14 @@
 # Uncomment to activate
 #0,5,10,20,30,40,50 * * * * start_connect('othernode-1') unless connected('othernode-1')
 
-# Run update git command once a day
+# Run update git command once a day to update to latest version of DXspider
 #0 4 * * 1,2,3,4,5 run_cmd(“update_git Y”)
 
 # Not in use
 # Update stats for mrtg (At minute 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, and 55)
 #00,05,10,15,20,25,30,35,40,45,50,55 * * * * run_cmd('mrtg all')
 
-# Send announce full/local (At minute 0)
+# Send announce full/local (At minute 0) - Pls don't use this as it is considered spam on the network
 #0 * * * * run_cmd('ann full Dxspider telnet mytelnet.xx 7300' . cldate . ' ' . ztime)
 #0 * * * * run_cmd('ann local DXspider telnet mytelnet.xx 7300 at ' . cldate . ' ' . ztime)
 
@@ -43,10 +43,16 @@
 4 0 * 1-12 * spawn(q[find /spider/local_data/wcy -type f -mtime +1 -exec rm -f {} \;])
 5 0 * 1-12 * spawn(q[find /spider/local_data/wwv -type f -mtime +1 -exec rm -f {} \;])
 
-# baddx, badspotter, badnode, badword (Daily from 00:33 to 00:40)
+# Load badIP listes (Daily from 00:33 to 00:40)
 # AutoUpdate BadIP
 33 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badip.torexit')
 34 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badip.torrelay')
 35 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badip.global')
 36 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badip.curated')
 40 * * * * run_cmd('load/badip')
+
+# Load badspotter and badnode lists (Daily from 00:23 to 00:26)
+23 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badspotter')
+24 * * * * run_cmd('download http://dxspider.dxcluster.net/download/badnode')
+26 * * * * run_cmd('load/badnode')
+26 * * * * run_cmd('load/badspotter')
